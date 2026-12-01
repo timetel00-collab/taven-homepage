@@ -1,0 +1,22 @@
+# TAVEN 홈페이지
+
+프리미엄 사무가구 브랜드 홈페이지 (React + Vite + MUI)
+
+## 실행
+
+```bash
+npm run dev
+```
+
+Projects 화면은 `.env.local` 에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` 가 필요합니다.
+
+## 정식 공개 전에 바꿔야 할 것
+
+| 항목 | 위치 |
+|---|---|
+| 제품명·사양·옵션 (임시 데이터) | `src/utils/products.js` |
+| 공간 제안·사례 (구성 예시) | `src/utils/spaces.js` |
+| 이미지 (스톡 사진, 출처는 `IMAGE_CREDITS.md`) | `public/images/photos/` |
+| 프로젝트 3건 (구성 예시 `is_sample`), 연도, 실제 사진 (대표 이미지는 가로 1920px 이상) | Supabase `projects` 테이블 |
+| 문의 보유 기간·처리방침 확정, 새 문의 알림과 스팸 방지 (문의는 `inquiries` 테이블에 저장, 알림 없음) | `src/utils/inquiry.js`, `inquiry-form.jsx` |
+| 연락처, 개인정보 처리방침 | `src/components/common/footer.jsx`, `src/components/contact/inquiry-form.jsx` |

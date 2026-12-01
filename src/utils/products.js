@@ -1,0 +1,73 @@
+/** TODO: 모든 제품 정보는 화면 확인용 임시 데이터입니다. 실제 제품 정보로 교체해야 합니다. */
+export const categories = ['전체', '의자', '데스크', '회의 테이블', '소파·라운지', '수납'];
+
+export const products = [
+  {
+    id: 'arden-chair',
+    name: '아덴 이그제큐티브 체어',
+    category: '의자',
+    summary: '대표실과 임원실을 위한 가죽 체어',
+    description: '감싸는 형태의 등받이와 절제된 실루엣으로 오랜 업무에도 편안한 착석감을 목표로 한 의자입니다.',
+    images: ['product-chair'],
+    size: 'W 680 × D 700 × H 1150~1230 mm',
+    material: '천연가죽, 알루미늄 베이스',
+    options: ['브라운', '차콜', '베이지'],
+  },
+  {
+    id: 'noel-guest-chair',
+    name: '노엘 미팅 체어',
+    category: '의자',
+    summary: '회의실과 접견 공간에 어울리는 의자',
+    description: '가벼운 인상과 안정적인 구조를 갖춘 회의용 의자입니다.',
+    images: ['product-chair-guest'],
+    size: 'W 560 × D 580 × H 820 mm',
+    material: '패브릭, 원목 다리',
+    options: ['라이트 그레이', '차콜'],
+  },
+  {
+    id: 'linea-desk',
+    name: '리니아 데스크',
+    category: '데스크',
+    summary: '배선 정리가 가능한 업무용 데스크',
+    description: '간결한 선으로 구성해 개인 업무공간과 팀 업무공간에 두루 배치할 수 있습니다.',
+    images: ['product-desk'],
+    size: 'W 1600 × D 800 × H 730 mm',
+    material: '무늬목 상판, 스틸 프레임',
+    options: ['W 1400', 'W 1600', 'W 1800'],
+  },
+  {
+    id: 'forum-table',
+    name: '포럼 회의 테이블',
+    category: '회의 테이블',
+    summary: '8~10인 회의실용 대형 테이블',
+    description: '여유 있는 상판과 중앙 배선 구성을 고려한 회의 테이블입니다.',
+    images: ['product-table'],
+    size: 'W 3200 × D 1200 × H 740 mm',
+    material: '무늬목 상판, 스틸 레그',
+    options: ['6인용', '8인용', '10인용'],
+  },
+  {
+    id: 'haven-sofa',
+    name: '헤이븐 라운지 소파',
+    category: '소파·라운지',
+    summary: '접견실과 라운지를 위한 3인 소파',
+    description: '낮고 넓은 비례로 편안한 대화 분위기를 만드는 라운지 소파입니다.',
+    images: ['product-sofa'],
+    size: 'W 2200 × D 880 × H 780 mm',
+    material: '패브릭, 원목 다리',
+    options: ['1인', '2인', '3인'],
+  },
+  {
+    id: 'cove-cabinet',
+    name: '코브 크레덴자',
+    category: '수납',
+    summary: '임원실과 회의실용 낮은 수납장',
+    description: '서류와 비품을 깔끔하게 보관하면서 공간의 수평선을 정돈합니다.',
+    images: ['product-storage'],
+    size: 'W 1800 × D 450 × H 720 mm',
+    material: '무늬목, 세로 결 도어',
+    options: ['내추럴 오크', '월넛'],
+  },
+];
+
+export const findProduct = (id) => products.find((product) => product.id === id);
