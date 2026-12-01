@@ -1,8 +1,10 @@
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
+import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
+import { company } from '../../utils/company.js';
 
-/** 하단 브랜드 정보. TODO: 실제 회사 정보·연락처·개인정보 처리방침 추가 */
+/** 하단 브랜드·회사 정보. TODO: 개인정보 처리방침 추가 */
 function Footer() {
   return (
     <Box component='footer' sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', py: { xs: 5, md: 7 } }}>
@@ -11,8 +13,22 @@ function Footer() {
         <Typography variant='body2' sx={{ opacity: 0.8 }}>
           기업·관공서·일반 고객을 위한 프리미엄 사무가구
         </Typography>
+        <Box sx={{ my: 2 }}>
+          <Typography variant='body2'>회사명 { company.name }</Typography>
+          <Typography variant='body2'>대표자 { company.representative }</Typography>
+          <Typography variant='body2'>
+            연락처{ ' ' }
+            <Link
+              href={ `tel:${company.phone.replace(/-/g, '')}` }
+              color='inherit'
+              sx={{ display: 'inline-block', py: 1 }}
+            >
+              { company.phone }
+            </Link>
+          </Typography>
+        </Box>
         <Typography variant='body2' sx={{ opacity: 0.8 }}>
-          회사 정보와 연락처는 준비 중입니다. 현재 제품·공간·프로젝트 정보는 화면 확인용 예시이며, 사진은 연출용 스톡 이미지로 TAVEN 제품이나 납품 사례가 아닙니다.
+          현재 제품·공간·프로젝트 정보는 화면 확인용 예시이며, 사진은 연출용 스톡 이미지로 TAVEN 제품이나 납품 사례가 아닙니다.
         </Typography>
       </Container>
     </Box>
