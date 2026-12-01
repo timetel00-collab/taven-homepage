@@ -27,6 +27,12 @@ function Footer() {
               { company.phone }
             </Link>
           </Typography>
+          <Typography variant='body2'>
+            이메일{ ' ' }
+            <Link href={ `mailto:${company.email}` } color='inherit' sx={{ display: 'inline-block', py: 1 }}>
+              { company.email }
+            </Link>
+          </Typography>
         </Box>
         <Typography variant='body2' sx={{ opacity: 0.8 }}>
           현재 제품·공간·프로젝트 정보는 화면 확인용 예시이며, 사진은 연출용 스톡 이미지로 TAVEN 제품이나 납품 사례가 아닙니다.
