@@ -2,14 +2,15 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
-import { company } from '../../utils/company.js';
+import { company, phoneLink } from '../../utils/company.js';
+import TavenLogo from './taven-logo.jsx';
 
 /** 하단 브랜드·회사 정보. TODO: 개인정보 처리방침 추가 */
 function Footer() {
   return (
     <Box component='footer' sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', py: { xs: 5, md: 7 } }}>
       <Container maxWidth='lg' sx={{ px: { xs: 2, md: 3 } }}>
-        <Typography variant='h5' component='p' sx={{ letterSpacing: '0.24em', mb: 2 }}>TAVEN</Typography>
+        <TavenLogo sx={{ height: 24, mb: 3 }} />
         <Typography variant='body2' sx={{ opacity: 0.8 }}>
           기업·관공서·일반 고객을 위한 프리미엄 사무가구
         </Typography>
@@ -19,7 +20,7 @@ function Footer() {
           <Typography variant='body2'>
             연락처{ ' ' }
             <Link
-              href={ `tel:${company.phone.replace(/-/g, '')}` }
+              href={ phoneLink }
               color='inherit'
               sx={{ display: 'inline-block', py: 1 }}
             >

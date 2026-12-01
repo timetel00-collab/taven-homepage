@@ -4,3 +4,6 @@ export const company = {
   representative: '박태하',
   phone: '010-8484-4841',
 };
+
+/** 누르면 전화 앱으로 연결되는 링크 */
+export const phoneLink = `tel:${company.phone.replace(/-/g, '')}`;

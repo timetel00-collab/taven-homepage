@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PhoneIcon from '@mui/icons-material/Phone';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -6,6 +7,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import PageMeta from '../components/common/page-meta.jsx';
 import InquiryForm from '../components/contact/inquiry-form.jsx';
 import Section from '../components/ui/section.jsx';
+import { company, phoneLink } from '../utils/company.js';
 import { inquiryTypes, isInquiryOpen, submitInquiry } from '../utils/inquiry.js';
 import { findProduct } from '../utils/products.js';
 import { spaces } from '../utils/spaces.js';
@@ -55,7 +57,12 @@ function ContactPage() {
               <Alert severity='info' sx={{ mb: 3, textAlign: 'left' }}>
                 온라인 문의 접수를 잠시 중단했습니다. 접수 준비가 끝나면 다시 열겠습니다.
               </Alert>
-              <Button component={ Link } to='/' variant='contained'>홈으로 이동</Button>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 1.5 }}>
+                <Button href={ phoneLink } variant='contained' startIcon={ <PhoneIcon /> }>
+                  전화 상담 { company.phone }
+                </Button>
+                <Button component={ Link } to='/' variant='outlined'>홈으로 이동</Button>
+              </Box>
             </Box>
           ) : submittedKey === key ? (
             <Box sx={{ textAlign: 'center' }}>

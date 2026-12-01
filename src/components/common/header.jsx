@@ -12,7 +12,7 @@ import ListItemText from '@mui/material/ListItemText';
 import Toolbar from '@mui/material/Toolbar';
 import { Link } from 'react-router-dom';
 import { mainMenu, subMenu } from '../../utils/menu.js';
-import { headingFont } from '../../theme.js';
+import TavenLogo from './taven-logo.jsx';
 
 /** 상단 메뉴. 모바일은 햄버거 메뉴, PC는 가로 메뉴 */
 function Header() {
@@ -32,13 +32,9 @@ function Header() {
               alignItems: 'center',
               minHeight: 44,
               color: 'primary.main',
-              textDecoration: 'none',
-              fontFamily: headingFont,
-              fontSize: '1.5rem',
-              letterSpacing: '0.24em',
             }}
           >
-            TAVEN
+            <TavenLogo sx={{ height: { xs: 20, md: 22 } }} />
           </Box>
           <Box component='nav' aria-label='상단 메뉴' sx={{ display: { xs: 'none', md: 'flex' }, gap: 1 }}>
             { allMenu.slice(1).map((item) => (

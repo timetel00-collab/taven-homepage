@@ -4,6 +4,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import { Link } from 'react-router-dom';
 import { imageUrl } from '../../utils/asset-url.js';
+import TavenLogo from '../common/taven-logo.jsx';
 
 /** 메인 비주얼과 제품 탐색 버튼 */
 function HeroSection() {
@@ -22,13 +23,9 @@ function HeroSection() {
       }}
     >
       <Container maxWidth='md' sx={{ px: { xs: 2, md: 3 }, py: 4 }}>
-        {/* pl 은 마지막 글자 뒤의 자간만큼 보정해 시각적으로 정중앙에 배치 */}
-        <Typography
-          variant='h1'
-          sx={{ fontSize: { xs: '3.5rem', md: '7rem' }, letterSpacing: '0.24em', pl: '0.24em', mb: 2 }}
-        >
-          TAVEN
-        </Typography>
+        <Box component='h1' sx={{ m: 0, mb: { xs: 3, md: 4 } }}>
+          <TavenLogo sx={{ width: { xs: 270, md: 500 }, maxWidth: '100%', mx: 'auto' }} />
+        </Box>
         <Typography sx={{ fontSize: { xs: '1rem', md: '1.2rem' }, mb: 0.5 }}>
           공간의 기준을 세우다.
         </Typography>
