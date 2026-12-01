@@ -33,6 +33,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
+          # 커스텀 도메인(taven.co.kr) 루트에서 서비스하므로 base는 /
+          BASE_PATH: /
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       # SPA: 하위 주소로 바로 접속해도 앱이 열리도록 404.html 생성
