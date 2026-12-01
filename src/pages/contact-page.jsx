@@ -6,7 +6,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import PageMeta from '../components/common/page-meta.jsx';
 import InquiryForm from '../components/contact/inquiry-form.jsx';
 import Section from '../components/ui/section.jsx';
-import { inquiryTypes, submitInquiry } from '../utils/inquiry.js';
+import { inquiryTypes, isInquiryOpen, submitInquiry } from '../utils/inquiry.js';
 import { findProduct } from '../utils/products.js';
 import { spaces } from '../utils/spaces.js';
 
@@ -43,9 +43,21 @@ function ContactPage() {
   return (
     <>
       <PageMeta title='문의 및 상담' description='TAVEN 제품 문의, 기업·관공서 견적, 공간 구성 상담' />
-      <Section isPageTitle eyebrow='CONTACT' title='문의 및 상담' description='문의 유형을 선택하고 내용을 남겨주세요.'>
+      <Section
+        isPageTitle
+        eyebrow='CONTACT'
+        title='문의 및 상담'
+        description={ isInquiryOpen ? '문의 유형을 선택하고 내용을 남겨주세요.' : '' }
+      >
         <Box sx={{ maxWidth: 600, mx: 'auto' }}>
-          { submittedKey === key ? (
+          { !isInquiryOpen ? (
+            <Box sx={{ textAlign: 'center' }}>
+              <Alert severity='info' sx={{ mb: 3, textAlign: 'left' }}>
+                온라인 문의 접수를 잠시 중단했습니다. 접수 준비가 끝나면 다시 열겠습니다.
+              </Alert>
+              <Button component={ Link } to='/' variant='contained'>홈으로 이동</Button>
+            </Box>
+          ) : submittedKey === key ? (
             <Box sx={{ textAlign: 'center' }}>
               <Alert severity='success' sx={{ mb: 3, textAlign: 'left' }}>
                 문의가 접수되었습니다.

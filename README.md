@@ -10,6 +10,10 @@ npm run dev
 
 Projects 화면은 `.env.local` 에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` 가 필요합니다.
 
+## 문의 접수 (현재 중단)
+
+다시 열려면 `src/utils/inquiry.js` 의 `isInquiryOpen` 을 `true` 로 바꾸고, 같은 파일 주석의 SQL로 DB 등록 권한을 복구합니다.
+
 ## 정식 공개 전에 바꿔야 할 것
 
 | 항목 | 위치 |
