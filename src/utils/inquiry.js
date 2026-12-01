@@ -1,11 +1,11 @@
 import { supabase } from '../lib/supabase-client.js';
 
 /**
- * 문의 접수 여부. 다시 열 때는 true 로 바꾸고, DB에서도 inquiries 테이블의 등록 권한을 복구해야 함
- * grant insert (type, name, organization, phone, email, message, consented)
- * on public.inquiries to anon, authenticated;
+ * 문의 접수 여부. 닫을 때는 false 로 바꾸고, DB에서도 inquiries 테이블의 등록 권한을 회수해야 함
+ * revoke insert (type, name, organization, phone, email, message, consented)
+ * on public.inquiries from anon, authenticated;
  */
-export const isInquiryOpen = false;
+export const isInquiryOpen = true;
 
 /** 입력 가능한 최대 글자 수. DB의 inquiries 테이블 제한과 동일 */
 export const inquiryMaxLength = {
